@@ -1,0 +1,19 @@
+# Entornos virtuales y secretos
+.venv/
+venv/
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Datos sensibles / chats originales (Ley N° 29733 - Perú)
+data/raw_private/
+data/anonymized/
+data/intermediate/
+data/xes/
+*.txt
+!prompts/*.txt
+!requirements.txt
+
+# Documentos Word locales temporales
+~$*.docx

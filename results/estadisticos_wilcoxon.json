@@ -1,0 +1,117 @@
+{
+  "n_sublogs": 25,
+  "hypotheses": {
+    "HE1": {
+      "label": "F1-score segmentación de casos",
+      "gc": {
+        "mean": 0.569,
+        "std": 0.0721,
+        "median": 0.5532,
+        "iqr": 0.0993,
+        "min": 0.4583,
+        "max": 0.7027
+      },
+      "ge": {
+        "mean": 0.8581,
+        "std": 0.048,
+        "median": 0.8667,
+        "iqr": 0.0556,
+        "min": 0.7143,
+        "max": 0.9231
+      },
+      "shapiro_W": 0.9373,
+      "shapiro_p": 0.128,
+      "normal": true,
+      "positive_ranks": "25 / 25",
+      "wilcoxon_W": 325.0,
+      "wilcoxon_Z": 4.3724,
+      "wilcoxon_p": 2.9802322387695312e-08,
+      "effect_size_r": 0.8745,
+      "reject_H0": true
+    },
+    "HE2": {
+      "label": "F1-score extracción de atributos",
+      "gc": {
+        "mean": 0.7844,
+        "std": 0.0221,
+        "median": 0.7803,
+        "iqr": 0.0219,
+        "min": 0.7554,
+        "max": 0.8317
+      },
+      "ge": {
+        "mean": 0.8956,
+        "std": 0.0258,
+        "median": 0.8954,
+        "iqr": 0.0339,
+        "min": 0.8506,
+        "max": 0.9382
+      },
+      "shapiro_W": 0.9833,
+      "shapiro_p": 0.9419,
+      "normal": true,
+      "positive_ranks": "25 / 25",
+      "wilcoxon_W": 325.0,
+      "wilcoxon_Z": 4.3724,
+      "wilcoxon_p": 2.9802322387695312e-08,
+      "effect_size_r": 0.8745,
+      "reject_H0": true
+    },
+    "HE3": {
+      "label": "Coeficiente de ajuste (Fitness)",
+      "gc": {
+        "mean": 0.9379,
+        "std": 0.0473,
+        "median": 0.9343,
+        "iqr": 0.0754,
+        "min": 0.8374,
+        "max": 0.9998
+      },
+      "ge": {
+        "mean": 0.9464,
+        "std": 0.0265,
+        "median": 0.9401,
+        "iqr": 0.0404,
+        "min": 0.8992,
+        "max": 0.994
+      },
+      "shapiro_W": 0.9669,
+      "shapiro_p": 0.5678,
+      "normal": true,
+      "positive_ranks": "13 / 25",
+      "wilcoxon_W": 178.0,
+      "wilcoxon_Z": 0.4171,
+      "wilcoxon_p": 0.34575942158699036,
+      "effect_size_r": 0.0834,
+      "reject_H0": false
+    },
+    "HE4": {
+      "label": "Coeficiente de precisión (Precision)",
+      "gc": {
+        "mean": 0.7107,
+        "std": 0.0773,
+        "median": 0.7065,
+        "iqr": 0.079,
+        "min": 0.5239,
+        "max": 0.9358
+      },
+      "ge": {
+        "mean": 0.8898,
+        "std": 0.064,
+        "median": 0.9065,
+        "iqr": 0.0285,
+        "min": 0.6217,
+        "max": 0.9482
+      },
+      "shapiro_W": 0.9293,
+      "shapiro_p": 0.0836,
+      "normal": true,
+      "positive_ranks": "23 / 25",
+      "wilcoxon_W": 319.0,
+      "wilcoxon_Z": 4.2109,
+      "wilcoxon_p": 4.172325134277344e-07,
+      "effect_size_r": 0.8422,
+      "reject_H0": true
+    }
+  }
+}
