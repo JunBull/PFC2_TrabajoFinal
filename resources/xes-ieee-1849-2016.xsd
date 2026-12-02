@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://www.xes-standard.org/"
+           xmlns="http://www.xes-standard.org/"
+           elementFormDefault="qualified">
+
+  <xs:element name="log" type="LogType"/>
+
+  <xs:complexType name="LogType">
+    <xs:sequence>
+      <xs:element name="extension" type="ExtensionType" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="global" type="GlobalType" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="classifier" type="ClassifierType" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:group ref="AttributeGroup" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="trace" type="TraceType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="xes.version" type="xs:string" use="optional"/>
+    <xs:attribute name="xes.features" type="xs:string" use="optional"/>
+    <xs:attribute name="openxes.version" type="xs:string" use="optional"/>
+  </xs:complexType>
+
+  <xs:complexType name="ExtensionType">
+    <xs:attribute name="name" type="xs:NCName" use="required"/>
+    <xs:attribute name="prefix" type="xs:NCName" use="required"/>
+    <xs:attribute name="uri" type="xs:anyURI" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="GlobalType">
+    <xs:sequence>
+      <xs:group ref="AttributeGroup" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="scope" use="required">
+      <xs:simpleType>
+        <xs:restriction base="xs:NCName">
+          <xs:enumeration value="trace"/>
+          <xs:enumeration value="event"/>
+        </xs:restriction>
+      </xs:simpleType>
+    </xs:attribute>
+  </xs:complexType>
+
+  <xs:complexType name="ClassifierType">
+    <xs:attribute name="name" type="xs:NCName" use="required"/>
+    <xs:attribute name="keys" type="xs:string" use="required"/>
+    <xs:attribute name="scope" type="xs:NCName" use="optional"/>
+  </xs:complexType>
+
+  <xs:complexType name="TraceType">
+    <xs:sequence>
+      <xs:group ref="AttributeGroup" minOccurs="0" maxOccurs="unbounded"/>
+      <xs:element name="event" type="EventType" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="EventType">
+    <xs:sequence>
+      <xs:group ref="AttributeGroup" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:group name="AttributeGroup">
+    <xs:choice>
+      <xs:element name="string" type="AttributeStringType"/>
+      <xs:element name="date" type="AttributeDateType"/>
+      <xs:element name="int" type="AttributeIntType"/>
+      <xs:element name="float" type="AttributeFloatType"/>
+      <xs:element name="boolean" type="AttributeBooleanType"/>
+      <xs:element name="id" type="AttributeIDType"/>
+      <xs:element name="list" type="AttributeListType"/>
+      <xs:element name="container" type="AttributeContainerType"/>
+    </xs:choice>
+  </xs:group>
+
+  <xs:complexType name="AttributeType">
+    <xs:sequence>
+      <xs:group ref="AttributeGroup" minOccurs="0" maxOccurs="unbounded"/>
+    </xs:sequence>
+    <xs:attribute name="key" type="xs:Name" use="required"/>
+  </xs:complexType>
+
+  <xs:complexType name="AttributeStringType">
+    <xs:complexContent>
+      <xs:extension base="AttributeType">
+        <xs:attribute name="value" type="xs:string" use="required"/>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="AttributeDateType">
+    <xs:complexContent>
+      <xs:extension base="AttributeType">
+        <xs:attribute name="value" type="xs:dateTime" use="required"/>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="AttributeIntType">
+    <xs:complexContent>
+      <xs:extension base="AttributeType">
+        <xs:attribute name="value" type="xs:long" use="required"/>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="AttributeFloatType">
+    <xs:complexContent>
+      <xs:extension base="AttributeType">
+        <xs:attribute name="value" type="xs:double" use="required"/>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="AttributeBooleanType">
+    <xs:complexContent>
+      <xs:extension base="AttributeType">
+        <xs:attribute name="value" type="xs:boolean" use="required"/>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="AttributeIDType">
+    <xs:complexContent>
+      <xs:extension base="AttributeType">
+        <xs:attribute name="value" type="xs:string" use="required"/>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="AttributeListType">
+    <xs:complexContent>
+      <xs:extension base="AttributeType">
+        <xs:sequence>
+          <xs:element name="values" minOccurs="0" maxOccurs="1">
+            <xs:complexType>
+              <xs:sequence>
+                <xs:group ref="AttributeGroup" minOccurs="0" maxOccurs="unbounded"/>
+              </xs:sequence>
+            </xs:complexType>
+          </xs:element>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+  <xs:complexType name="AttributeContainerType">
+    <xs:complexContent>
+      <xs:extension base="AttributeType">
+        <xs:sequence>
+          <xs:group ref="AttributeGroup" minOccurs="0" maxOccurs="unbounded"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+
+</xs:schema>

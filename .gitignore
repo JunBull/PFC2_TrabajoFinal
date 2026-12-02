@@ -10,10 +10,12 @@ __pycache__/
 data/raw_private/
 data/anonymized/
 data/intermediate/
+data/ground_truth/
 data/xes/
 *.txt
 !prompts/*.txt
 !requirements.txt
+!data/.gitkeep
 
 # Documentos Word locales temporales
 ~$*.docx

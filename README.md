@@ -14,7 +14,7 @@ Implementación del proyecto de investigación:
 │   ├── event_extractor.py       # Sprint 3: extracción Activity/Timestamp/Resource
 │   ├── xes_exporter.py          # Sprint 4: serialización IEEE 1849-2016 + validación XSD
 │   ├── heuristic_baseline.py    # Sprint 4: grupo de control (corte 24 h + reglas léxicas)
-│   ├── evaluation_runner.py     # Sprint 4: Kappa, F1, IMf 0.20, Fitness, Precision, Wilcoxon
+│   ├── evaluation_runner.py    # Sprint 4: Kappa, F1, IMf 0.20, Fitness, Precision, Wilcoxon
 │   ├── synthetic_corpus.py      # Generador de corpus conversacional de prueba (250 hilos)
 │   └── run_pipeline.py          # Orquestador CLI
 ├── prompts/                     # PROMPT_SEGMENTACION.txt, PROMPT_EXTRACCION.txt
